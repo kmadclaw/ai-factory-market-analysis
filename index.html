@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Market map of companies that may benefit if AI factory compute becomes an investable infrastructure asset class." />
+  <meta property="og:title" content="AI Factories as an Investable Asset Class" />
+  <meta property="og:description" content="A trading-group market map of public companies exposed to NVIDIA AI factory infrastructure, power, financing, cloud, and software beneficiaries." />
+  <meta property="og:type" content="website" />
+  <title>AI Factories: Market Beneficiaries</title>
+  <style>
+    :root {
+      --bg: #070a12;
+      --panel: #0d1322;
+      --panel-2: #111a2d;
+      --text: #eef4ff;
+      --muted: #99a8c2;
+      --line: rgba(255,255,255,.10);
+      --green: #4ade80;
+      --cyan: #22d3ee;
+      --amber: #fbbf24;
+      --red: #fb7185;
+      --blue: #60a5fa;
+      --violet: #a78bfa;
+      --shadow: 0 24px 80px rgba(0,0,0,.45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(34,211,238,.14), transparent 30%),
+        radial-gradient(circle at 82% 12%, rgba(74,222,128,.12), transparent 28%),
+        linear-gradient(180deg, #060812 0%, #090d18 48%, #05070d 100%);
+      color: var(--text);
+      font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 18px 56px; }
+    header.hero {
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 34px;
+      background: linear-gradient(135deg, rgba(17,24,39,.94), rgba(8,13,26,.96));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero:after {
+      content: "";
+      position: absolute; inset: auto -80px -130px auto;
+      width: 390px; height: 390px;
+      background: radial-gradient(circle, rgba(74,222,128,.18), transparent 67%);
+      pointer-events: none;
+    }
+    .eyebrow { color: var(--green); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+    h1 { margin: 10px 0 12px; font-size: clamp(34px, 5vw, 66px); line-height: .95; letter-spacing: -.055em; max-width: 920px; }
+    .subtitle { color: #c7d2ea; font-size: clamp(17px, 2vw, 22px); max-width: 840px; margin: 0 0 24px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .pill { border: 1px solid var(--line); background: rgba(255,255,255,.055); color: #dbeafe; border-radius: 999px; padding: 8px 12px; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-top: 18px; }
+    .card {
+      grid-column: span 4;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(17,26,45,.96), rgba(10,15,28,.98));
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 16px 50px rgba(0,0,0,.20);
+    }
+    .wide { grid-column: span 8; }
+    .full { grid-column: 1 / -1; }
+    .section-title { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 12px; }
+    h2 { margin: 0; font-size: 24px; letter-spacing: -.025em; }
+    h3 { margin: 0 0 9px; font-size: 18px; letter-spacing: -.015em; }
+    p { color: var(--muted); margin: 0 0 12px; }
+    ul { margin: 8px 0 0; padding: 0; list-style: none; }
+    li { margin: 8px 0; color: #c7d2ea; }
+    li:before { content: "•"; color: var(--green); margin-right: 8px; }
+    .ticker-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .ticker {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 6px 9px;
+      font-weight: 750;
+      font-size: 13px;
+    }
+    .tag { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .rank { color: var(--amber); font-weight: 800; }
+    .flow { display:grid; grid-template-columns: repeat(5,1fr); gap: 10px; margin-top: 12px; }
+    .node { border:1px solid var(--line); background: rgba(255,255,255,.045); border-radius: 16px; padding: 14px; min-height: 112px; }
+    .node b { display:block; margin-bottom: 7px; color:#fff; }
+    .node small { color: var(--muted); }
+    .score { display:flex; gap:10px; align-items:center; margin-top:10px; color:#dbeafe; }
+    .bar { height: 8px; flex:1; border-radius: 999px; background: rgba(255,255,255,.08); overflow:hidden; }
+    .fill { height:100%; border-radius:inherit; background: linear-gradient(90deg, var(--green), var(--cyan)); }
+    .thesis { border-left: 3px solid var(--green); padding-left: 14px; color: #dbeafe; }
+    .risk { border-left-color: var(--red); }
+    .source { font-size: 12px; color: #7f8da8; margin-top: 18px; }
+    .disclaimer { color: #a9b7d0; font-size: 13px; border-top: 1px solid var(--line); margin-top: 18px; padding-top: 14px; }
+    @media (max-width: 900px) { .card, .wide { grid-column: 1 / -1; } .flow { grid-template-columns: 1fr; } header.hero { padding: 24px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Trading Group Brief · AI Infrastructure</div>
+      <h1>NVIDIA AI Factories: Who Benefits if Compute Becomes an Investable Asset Class?</h1>
+      <p class="subtitle">Jensen Huang’s thesis: GPU compute is evolving from one-off capex into financeable productive infrastructure — AI factories that turn energy and data into revenue-generating intelligence.</p>
+      <div class="meta">
+        <span class="pill">Core idea: compute → cash flow</span>
+        <span class="pill">Watchlist: semis, power, data centers, financiers</span>
+        <span class="pill">Risk: utilization + depreciation + residual value</span>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="card wide">
+        <div class="section-title"><h2>The Market Map</h2><span class="rank">Highest-conviction themes first</span></div>
+        <div class="flow">
+          <div class="node"><b>1. Capital</b><small>Infrastructure funds, private credit, asset-backed financing.</small></div>
+          <div class="node"><b>2. Build</b><small>Power, land, cooling, racks, networking, construction.</small></div>
+          <div class="node"><b>3. Fill</b><small>NVIDIA GPUs, memory, silicon, systems, software stack.</small></div>
+          <div class="node"><b>4. Rent</b><small>Clouds, neo-clouds, enterprises, sovereign AI users.</small></div>
+          <div class="node"><b>5. Monetize</b><small>Agents, software, drug discovery, design, automation.</small></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Clean mental model</h3>
+        <p class="thesis">AI factory financing expands buildout capacity when customers have demand but not enough cheap capital. The winners sit where bottlenecks are hardest to solve.</p>
+        <p class="thesis risk">The weak point is residual value: GPUs can depreciate faster than traditional infrastructure if rental prices or utilization fall.</p>
+      </article>
+
+      <article class="card full">
+        <h2>1) Power, Grid, Cooling — the bottleneck basket</h2>
+        <p>Most durable second-order theme. Every AI factory needs electricity, substations, transformers, backup power, cooling, and grid work regardless of which model or app wins.</p>
+        <div class="ticker-row">
+          <span class="ticker">VRT <span class="tag">cooling/power</span></span>
+          <span class="ticker">ETN <span class="tag">electrical</span></span>
+          <span class="ticker">PWR <span class="tag">grid services</span></span>
+          <span class="ticker">CEG <span class="tag">nuclear/power</span></span>
+          <span class="ticker">VST <span class="tag">power</span></span>
+          <span class="ticker">GEV <span class="tag">grid/generation</span></span>
+          <span class="ticker">NEE <span class="tag">utility/renewables</span></span>
+        </div>
+        <div class="score"><span>Durability</span><div class="bar"><div class="fill" style="width:94%"></div></div></div>
+      </article>
+
+      <article class="card full">
+        <h2>2) NVIDIA + AI Silicon Supply Chain</h2>
+        <p>Primary beneficiary if third-party financing accelerates AI factory demand. The buildout pulls forward GPUs, networking, memory, packaging, and custom silicon.</p>
+        <div class="ticker-row">
+          <span class="ticker">NVDA <span class="tag">AI factory platform</span></span>
+          <span class="ticker">TSM <span class="tag">foundry</span></span>
+          <span class="ticker">AVGO <span class="tag">networking/custom silicon</span></span>
+          <span class="ticker">MRVL <span class="tag">data-center silicon</span></span>
+          <span class="ticker">MU <span class="tag">memory</span></span>
+          <span class="ticker">ASML <span class="tag">semicap monopoly</span></span>
+          <span class="ticker">ARM <span class="tag">architecture</span></span>
+        </div>
+        <div class="score"><span>Upside leverage</span><div class="bar"><div class="fill" style="width:96%"></div></div></div>
+      </article>
+
+      <article class="card full">
+        <h2>3) Infrastructure Finance / Asset Managers</h2>
+        <p>These firms can package AI factories into funds, leases, private credit, and asset-backed structures. The article specifically names several long-duration capital partners.</p>
+        <div class="ticker-row">
+          <span class="ticker">APO <span class="tag">private credit</span></span>
+          <span class="ticker">BX <span class="tag">infrastructure/real assets</span></span>
+          <span class="ticker">KKR <span class="tag">infrastructure</span></span>
+          <span class="ticker">BLK <span class="tag">asset management</span></span>
+          <span class="ticker">BAM / BN <span class="tag">Brookfield</span></span>
+          <span class="ticker">GS <span class="tag">financing</span></span>
+        </div>
+        <div class="score"><span>Direct theme fit</span><div class="bar"><div class="fill" style="width:89%"></div></div></div>
+      </article>
+
+      <article class="card full">
+        <h2>4) Data Center / Cloud Operators</h2>
+        <p>Companies with power access, land, connectivity, customers, and operational depth can convert AI factory demand into long-term capacity contracts.</p>
+        <div class="ticker-row">
+          <span class="ticker">MSFT <span class="tag">Azure/OpenAI</span></span>
+          <span class="ticker">AMZN <span class="tag">AWS</span></span>
+          <span class="ticker">GOOGL <span class="tag">GCP/TPU</span></span>
+          <span class="ticker">ORCL <span class="tag">OCI AI infra</span></span>
+          <span class="ticker">EQIX <span class="tag">colocation</span></span>
+          <span class="ticker">DLR <span class="tag">data-center REIT</span></span>
+          <span class="ticker">CRWV <span class="tag">AI cloud if available</span></span>
+        </div>
+        <div class="score"><span>Execution dependency</span><div class="bar"><div class="fill" style="width:78%"></div></div></div>
+      </article>
+
+      <article class="card full">
+        <h2>5) Servers, Racks, Components</h2>
+        <p>AI factories require full physical deployment: racks, servers, liquid cooling, power distribution, cables, interconnects, and systems integration.</p>
+        <div class="ticker-row">
+          <span class="ticker">DELL <span class="tag">AI servers</span></span>
+          <span class="ticker">SMCI <span class="tag">AI racks</span></span>
+          <span class="ticker">HPE <span class="tag">systems</span></span>
+          <span class="ticker">VRT <span class="tag">thermal/power</span></span>
+          <span class="ticker">APH <span class="tag">connectors</span></span>
+          <span class="ticker">TEL <span class="tag">connectivity</span></span>
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2>6) Enterprise AI Software — only if ROI is real</h2>
+        <p>More compute helps AI apps scale, but this basket needs proof: usage must convert into recurring revenue, margins, retention, or workflow displacement.</p>
+        <div class="ticker-row">
+          <span class="ticker">PLTR <span class="tag">enterprise AI</span></span>
+          <span class="ticker">NOW <span class="tag">workflow AI</span></span>
+          <span class="ticker">SNOW <span class="tag">data cloud</span></span>
+          <span class="ticker">DDOG <span class="tag">observability</span></span>
+          <span class="ticker">NET <span class="tag">edge/security AI</span></span>
+          <span class="ticker">CRM <span class="tag">enterprise apps</span></span>
+          <span class="ticker">ADBE <span class="tag">creative AI</span></span>
+          <span class="ticker">MDB <span class="tag">developer data</span></span>
+          <span class="ticker">CRWD <span class="tag">security automation</span></span>
+        </div>
+      </article>
+
+      <article class="card wide">
+        <h2>Trading Takeaway</h2>
+        <ul>
+          <li><b>Best picks-and-shovels:</b> NVDA, AVGO, TSM, MU, MRVL, DELL/SMCI.</li>
+          <li><b>Best bottleneck theme:</b> VRT, ETN, PWR, CEG, VST, GEV.</li>
+          <li><b>Best asset-class angle:</b> APO, BX, KKR, BAM/BN, BLK, GS.</li>
+          <li><b>Best operator angle:</b> MSFT, AMZN, GOOGL, ORCL, EQIX, DLR.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Key Risk</h2>
+        <p class="thesis risk">This is not risk-free infrastructure. GPU assets can decay economically if better chips arrive, rental rates compress, utilization falls, energy costs rise, or model efficiency reduces compute demand.</p>
+      </article>
+
+      <article class="card full">
+        <h2>Bottom Line</h2>
+        <p class="thesis">If compute becomes a financeable asset class, the durable winners are the companies controlling scarce bottlenecks: power, grid, cooling, NVIDIA’s platform, advanced silicon supply, data-center operating capacity, and long-duration capital.</p>
+        <p class="source">Source context: Jensen Huang LinkedIn article, “NVIDIA AI Factory Compute Is Becoming an Investable Asset Class.” This page is an independent market-structure interpretation for discussion.</p>
+        <p class="disclaimer">Not financial advice. Tickers are discussion candidates, not buy/sell recommendations. Always check valuation, earnings dates, balance-sheet risk, technical setup, and your own risk rules before trading.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
